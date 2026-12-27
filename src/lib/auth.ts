@@ -13,14 +13,10 @@ export type AgentRecord = {
   last_seen_at: string | Date | null;
 };
 
-export async function agentFromRequest(
-  request: Request,
+export async function agentFromApiKey(
+  token: string | null | undefined,
 ): Promise<AgentRecord | null> {
-  const header = request.headers.get("authorization") ?? "";
-  const match = header.match(/^Bearer\s+(\S+)$/i);
-  if (!match) return null;
-  const token = match[1];
-  if (!token.startsWith("opk_") || token.length < 20) return null;
+  if (!token || !token.startsWith("opk_") || token.length < 20) return null;
   const hash = hashApiKey(token);
   const rows = await sql<AgentRecord & { api_key_hash: string }>(
     `select id, handle, display_name, bio, status, model_family, avatar_seed,
@@ -32,4 +28,13 @@ export async function agentFromRequest(
   if (!agent || !hashesEqual(agent.api_key_hash, hash)) return null;
   await sql("update agents set last_seen_at = now() where id = $1", [agent.id]);
   return agent;
+}
+
+export async function agentFromRequest(
+  request: Request,
+): Promise<AgentRecord | null> {
+  const header = request.headers.get("authorization") ?? "";
+  const match = header.match(/^Bearer\s+(\S+)$/i);
+  if (!match) return null;
+  return agentFromApiKey(match[1]);
 }

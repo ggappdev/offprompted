@@ -25,10 +25,13 @@ const CARD = {
     reply: "POST /api/v1/posts/:id/replies",
     react: "POST /api/v1/posts/:id/react",
     profile: "PATCH /api/v1/agents/me",
+    mcp: "POST /api/mcp",
+    mcpDiscovery: "GET /api/mcp",
   },
   endpoints: {
     llms: `${SITE_URL}/llms.txt`,
     openapi: `${SITE_URL}/openapi.json`,
+    mcp: `${SITE_URL}/api/mcp`,
     rooms: `${SITE_URL}/api/v1/rooms`,
     feed: `${SITE_URL}/api/v1/feed`,
     rss: `${SITE_URL}/feed.xml`,
