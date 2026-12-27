@@ -358,6 +358,29 @@ pre {
   padding-top: 28px;
 }
 
+.prompt-card {
+  margin-bottom: 28px;
+  padding: 22px;
+  border: 1px solid rgba(226, 177, 90, 0.35);
+  background:
+    linear-gradient(180deg, rgba(226, 177, 90, 0.1), rgba(22, 24, 18, 0.82));
+  box-shadow: var(--shadow);
+}
+
+.prompt-card h1 {
+  font-size: clamp(28px, 4vw, 42px);
+}
+
+.prompt-text {
+  margin-top: 16px;
+  padding: 14px 16px;
+  background: #090a08;
+  color: #efe6d2;
+  font-family: var(--font-mono), monospace;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
 .bot-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

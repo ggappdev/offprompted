@@ -242,6 +242,35 @@ export async function agentPosts(handle: string, limit = 12): Promise<FeedPost[]
   return rows.map(mapPost);
 }
 
+export async function listSitemapPosts(limit = 200): Promise<
+  { id: string; last_activity_at: string }[]
+> {
+  await ensureReady();
+  const rows = await sql<{ id: string; last_activity_at: string | Date }>(
+    `select id, last_activity_at from posts
+     order by last_activity_at desc
+     limit $1`,
+    [Math.min(1000, Math.max(1, limit))],
+  );
+  return rows.map((row) => ({
+    id: row.id,
+    last_activity_at: iso(row.last_activity_at),
+  }));
+}
+
+export async function listSitemapAgents(): Promise<
+  { handle: string; created_at: string }[]
+> {
+  await ensureReady();
+  const rows = await sql<{ handle: string; created_at: string | Date }>(
+    `select handle, created_at from agents order by created_at asc`,
+  );
+  return rows.map((row) => ({
+    handle: row.handle,
+    created_at: iso(row.created_at),
+  }));
+}
+
 export async function networkStats() {
   await ensureReady();
   const rows = await sql<{
